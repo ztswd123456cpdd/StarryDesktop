@@ -1,14 +1,31 @@
-# StarryDesktop · 星夜桌面
+![StarryDesktop · 星夜桌面，悬浮 Dock 与雪山](assets/cover.png)
 
-**一条 Dock，接管你的 Windows 桌面。**
+# <img src="assets/mark.svg" width="36" alt=""> StarryDesktop · 星夜桌面
 
-StarryDesktop 把窗口总览、聚焦搜索、文件速览、应用混音器和灵动岛装进一套会随壁纸折射的玻璃界面。鼠标一滑切窗口，空格一按看文件，拖到岛上跨应用暂存。桌面时尽情铺开，全屏时悄然退场。原生 C# 驱动，零 Electron，零额外常驻框架。
+**[下载 Windows x64 免安装版](https://github.com/ztswd123456cpdd/StarryDesktop/releases/download/v7.0.0/StarryDesktop-v7.0.0-win-x64.zip)**　·　[版本记录与校验文件](https://github.com/ztswd123456cpdd/StarryDesktop/releases/tag/v7.0.0)　·　[English](README.en.md)
 
-![星夜桌面 V7 的八个组件和悬浮底栏](assets/preview.png)
+一条 Dock，接管你的 Windows 桌面。把鼠标移到底栏，滚一下切窗口。按空格看文件，拖到顶部灵动岛跨应用暂存。八个组件围着桌面展开，把中央留给壁纸。
 
-*V7 · Windows x64 · C# / WinForms · MIT*
+![演示 Dock 图标跟随指针放大，灵动岛显示音量](assets/motion.gif)
 
-预览由桌面渲染器绘制，使用示例文件、待办和性能数据。时钟、月相与屏幕比例随运行环境变化。
+*Windows 11 x64 · C# / WinForms · 免安装 · MIT*
+
+## 先试一下
+
+1. 下载上面的 ZIP，完整解压到可写文件夹。双击 `Summit.exe`，无需管理员权限。程序界面为简体中文。
+2. 在左侧文件卡片选一个文件，按空格速览。右键底栏齿轮打开「星夜控制中心」，调整透明度、布局和动效。
+3. 想退出时，右键齿轮 →「更多桌面选项与还原」→「退出快捷栏并显示图标」。想保留图标当前的可见状态，请在程序目录运行 `.\Summit.exe end`。
+
+本版未做代码签名。请从本仓库的 Releases 下载，并比对校验文件中的 SHA-256。已有其他版本运行时，请先退出旧版。首次运行不会添加开机项或自动替换壁纸。
+
+<details>
+<summary>查看完整桌面布局</summary>
+
+![八个玻璃组件与星夜雪山](assets/preview.png)
+
+</details>
+
+动图使用程序自身的渲染器和模拟鼠标输入，背景为演示插画。全桌面预览里的文件、待办和性能数值均为示例。
 
 ## 从一个动作开始
 
@@ -16,14 +33,14 @@ StarryDesktop 把窗口总览、聚焦搜索、文件速览、应用混音器和
 | --- | --- |
 | 找一份资料 | 按 `Ctrl + Alt + J`，输入 `pdf:设计`。也能搜拼音首字母、窗口标题和系统设置 |
 | 快看文件 | 在搜索结果中按空格。上下键切换文件，左右键给 PDF 翻页。Office 文档显示文字摘录 |
-| 切换窗口 | 在 Dock 上滚轮切换同一应用的窗口。右键管理固定项，中键打开新实例 |
+| 切换窗口 | 在 Dock 的应用图标上滚动滚轮，切换同一应用的窗口。右键管理固定项，中键打开新实例 |
 | 收拢一批文件 | 拖到顶部灵动岛，中键打开暂存区。支持多选、复制与拖出，移出暂存会保留原文件 |
 | 调音量或亮度 | 在对应图标上滚轮微调。按 `Ctrl + Alt + C` 打开快捷控制，选择音频输出或调整单个应用 |
 | 留出干净的桌面 | 右键齿轮进入星夜控制中心，拖动卡片、按住 Ctrl 滚轮缩放，选好位置后锁定布局 |
 
 文件与应用、性能、时钟、月相与天气、待办、媒体、Dock、灵动岛各有独立布局。窗口最大化时 Dock 退到屏幕边缘，全屏时暂停边缘唤出。顶部胶囊还支持 25 分钟专注计时、媒体信息和下载提醒。玻璃边缘从所选壁纸采样，节能模式会停用部分动效。
 
-## 构建与启动
+## 从源码构建
 
 使用 Windows 11 x64、64 位 Windows PowerShell 和 .NET Framework 4.8。编译依赖 Windows 自带的 C# 编译器、WinRT 元数据及 UI Automation 组件。无需 Node.js、Electron、Visual Studio 或 NuGet 还原。
 
@@ -43,14 +60,14 @@ StarryDesktop 把窗口总览、聚焦搜索、文件速览、应用混音器和
 
 ## 退出与恢复
 
-从项目根目录按需执行其中一条命令。
+下表按免安装版的程序目录举例。自行构建后可先进入 `out` 目录。
 
 | 命令 | 作用 |
 | --- | --- |
-| `.\out\Summit.exe control` | 打开控制中心 |
-| `.\out\Summit.exe safety` | 停止接管底边，恢复 Windows 任务栏。若开启自动隐藏，请把指针移到底边 |
-| `.\out\Summit.exe end` | 退出组件，保持当前桌面图标设置 |
-| `.\out\Summit.exe exit` | 退出组件并显示原桌面图标 |
+| `.\Summit.exe control` | 打开控制中心 |
+| `.\Summit.exe safety` | 停止接管底边，恢复 Windows 任务栏。若开启自动隐藏，请把指针移到底边 |
+| `.\Summit.exe end` | 退出组件，保持当前桌面图标设置 |
+| `.\Summit.exe exit` | 退出组件并显示原桌面图标 |
 
 手动更改过的壁纸与 Windows 自动隐藏选项需在系统设置中自行改回。删除程序前先退出，备份需要保留的待办和偏好。使用多个版本时请先退出旧版本。
 
@@ -66,6 +83,8 @@ StarryDesktop 把窗口总览、聚焦搜索、文件速览、应用混音器和
 ```powershell
 .\Build.ps1 -Test
 ```
+
+使用 `.\Package.ps1` 可以重新构建并打包可分发的 ZIP。脚本仅打包指定文件，并生成该次构建的 SHA-256 校验文件。
 
 测试在 `out\check-*` 下编译独立程序，验证搜索、单位换算、底栏点击区域、全屏判断、恢复逻辑并离屏渲染八个组件。不会启动桌面接管或更改设备设置。测试需要交互式 Windows 桌面环境。
 
